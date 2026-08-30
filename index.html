@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tengo algo para ti... ❤️</title>
+    <!-- Tipografía Pixelada estilo Minecraft -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            /* Fondo de Galaxia */
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+            font-family: 'Press Start 2P', monospace;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            color: #fff;
+        }
+
+        /* Capa de estrellas lejanas */
+        .galaxy-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 90px 40px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 160px 120px, #ddd, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 230px 190px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 310px 250px, #ff758c, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 450px 320px, #7afcff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 500px 500px;
+            opacity: 0.6;
+            animation: moveGalaxy 60s linear infinite;
+        }
+
+        /* Tarjeta GUI estilo Minecraft */
+        .card {
+            background: rgba(33, 33, 33, 0.92);
+            border: 4px solid #3c3c3c;
+            outline: 4px solid #000;
+            padding: 30px 20px;
+            text-align: center;
+            max-width: 90%;
+            width: 440px;
+            z-index: 10;
+            box-shadow: 0 10px 0 #000, 0 0 25px rgba(122, 252, 255, 0.2);
+            position: relative;
+        }
+
+        h1 {
+            color: #ffff55;
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px #3f3f00;
+        }
+
+        p.subtext {
+            color: #aaaaaa;
+            font-size: 0.7em;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .health-bar {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 25px;
+        }
+
+        .mc-heart {
+            font-size: 1.4em;
+            display: inline-block;
+            filter: drop-shadow(2px 2px 0px #000);
+            transition: transform 0.2s;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        /* Estilo Base de Botones de Piedra Gris */
+        button {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.8em;
+            padding: 12px 20px;
+            border: 3px solid #000;
+            cursor: pointer;
+            text-shadow: 2px 2px #000;
+            box-shadow: inset -4px -4px 0px 0px rgba(0,0,0,0.5), inset 4px 4px 0px 0px rgba(255,255,255,0.3);
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        button:active {
+            box-shadow: inset 4px 4px 0px 0px rgba(0,0,0,0.5);
+            transform: translate(2px, 2px);
+        }
+
+        .btn-start {
+            background-color: #666666;
+            color: #fff;
+            width: 100%;
+        }
+        .btn-start:hover {
+            background-color: #7b7b7b;
+        }
+
+        /* Botones en tonos grises */
+        .yes { 
+            background-color: #5a5a5a; 
+            color: #ffffff;
+        }
+        .yes:hover {
+            background-color: #707070;
+        }
+
+        .no { 
+            background-color: #383838; 
+            color: #d1d1d1;
+            transition: all 0.2s ease;
+        }
+        .no:hover {
+            background-color: #4a4a4a;
+        }
+
+        #preguntaContainer, #dedicatoria {
+            display: none;
+        }
+
+        #dedicatoria h2 {
+            color: #ff55ff;
+            font-size: 1em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        #dedicatoria p {
+            font-size: 0.7em;
+            line-height: 1.8;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        /* Estrellas flotantes */
+        .pixel-star {
+            position: absolute;
+            animation: float 4s linear infinite;
+            bottom: -50px;
+            user-select: none;
+            pointer-events: none;
+            filter: drop-shadow(0 0 8px rgba(255, 235, 59, 0.8));
+        }
+
+        @keyframes moveGalaxy {
+            from { background-position: 0 0; }
+            to { background-position: 500px 1000px; }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="galaxy-bg"></div>
+
+    <div class="card">
+        <div class="health-bar" id="healthBar">
+            <span class="mc-heart">❤️</span>
+            <span class="mc-heart">❤️</span>
+            <span class="mc-heart">❤️</span>
+            <span class="mc-heart">❤️</span>
+            <span class="mc-heart">❤️</span>
+        </div>
+
+        <!-- PANTALLA 1: Bienvenida -->
+        <div id="inicioContainer">
+            <h1>Tengo una preguntita para ti... 📝✨</h1>
+            <p class="subtext">SEBOTAS</p>
+            <button type="button" class="btn-start" onclick="mostrarPregunta()">[ Abrir  ]</button>
+        </div>
+
+        <!-- PANTALLA 2: Pregunta -->
+        <div id="preguntaContainer">
+            <h1>Preguntita... 💭</h1>
+            <p class="subtext">Responde con la verdad 👀</p>
+            <h1 style="color: #ffffff; margin-bottom: 25px;">¿Me extrañas?</h1>
+            
+            <div class="buttons">
+                <button type="button" class="yes" id="btnYes" onclick="accionSi()">¡Sí!</button>
+                <button type="button" class="no" id="btnNo" onclick="accionNo()">No</button>
+            </div>
+        </div>
+
+        <!-- PANTALLA 3: Dedicatoria final -->
+        <div id="dedicatoria">
+            <h2>¡Era obvio que sí! 🥰✨</h2>
+            <p>
+               Te entiendo, soy yo.<br><br>
+               También te extrañooo Sebitas Sebotas
+            </p>
+            <div style="font-size: 1.8em; margin-top: 10px;">⭐🌟✨💫</div>
+        </div>
+    </div>
+
+    <script>
+        function mostrarPregunta() {
+            document.getElementById('inicioContainer').style.display = 'none';
+            document.getElementById('preguntaContainer').style.display = 'block';
+            document.getElementById('preguntaContainer').style.animation = 'fadeIn 0.5s ease-in-out';
+        }
+
+        function accionNo() {
+            registrarEnServidor('No');
+            alert("Ah... ¿no me extrañas? Ok ok 😔");
+
+            const corazones = document.querySelectorAll('.mc-heart');
+            for (let i = corazones.length - 1; i >= 0; i--) {
+                if (corazones[i].innerHTML === '❤️') {
+                    corazones[i].innerHTML = '🖤';
+                    break;
+                }
+            }
+
+            const btnNo = document.getElementById('btnNo');
+            const x = Math.random() * (window.innerWidth - 120);
+            const y = Math.random() * (window.innerHeight - 60);
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+        }
+
+        function accionSi() {
+            registrarEnServidor('Sí');
+
+            document.getElementById('preguntaContainer').style.display = 'none';
+            document.getElementById('dedicatoria').style.display = 'block';
+            
+            const corazones = document.querySelectorAll('.mc-heart');
+            corazones.forEach(c => c.innerHTML = '💛');
+
+            // Incrementa la cantidad de estrellas flotantes al decir "Sí"
+            setInterval(crearEstrellaCascada, 100);
+        }
+
+        function registrarEnServidor(valor) {
+            fetch('/guardar', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ respuesta: valor })
+            }).catch(err => console.error('Error guardando respuesta:', err));
+        }
+
+        // Variación de tamaños en cascada (de mayor a menor)
+        const tamanos = [48, 38, 28, 18, 12];
+        let indiceTamano = 0;
+
+        function crearEstrellaCascada() {
+            const star = document.createElement('div');
+            star.classList.add('pixel-star');
+            
+            const tiposEstrellas = ['⭐', '🌟', '✨', '💫'];
+            star.innerHTML = tiposEstrellas[Math.floor(Math.random() * tiposEstrellas.length)];
+            
+            const tamanoActual = tamanos[indiceTamano];
+            star.style.fontSize = tamanoActual + 'px';
+            
+            indiceTamano = (indiceTamano + 1) % tamanos.length;
+
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(star);
+
+            setTimeout(() => star.remove(), 5000);
+        }
+
+        // Generar estrellas continuamente
+        setInterval(crearEstrellaCascada, 300);
+    </script>
+</body>
+</html>
